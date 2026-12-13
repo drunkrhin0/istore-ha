@@ -42,13 +42,13 @@ custom_components/istore_heatpump/    ← Integration code (HACS-compliant)
   ├── manifest.json       v2.0.0 metadata, cryptography dependency
   └── strings.json        Config flow UI labels and error messages
 
-tests/                     ← Unit tests (84 tests, 5 files)
+tests/                     ← Unit tests
   ├── conftest.py         HA module mocking (sys.modules), shared fixtures
-  ├── test_api.py         22 tests: RSA round-trip, auth parsing, set_work_mode
-  ├── test_sensor.py      26 tests: work modes, stratification, mixing
-  ├── test_binary_sensor.py 17 tests: all binary sensor states
-  ├── test_device.py      9 tests: DeviceInfo construction
-  └── test_select.py      10 tests: work mode select entity
+  ├── test_api.py         RSA round-trip, auth parsing, set_work_mode
+  ├── test_sensor.py      work modes, stratification, mixing
+  ├── test_binary_sensor.py all binary sensor states
+  ├── test_device.py      DeviceInfo construction
+  └── test_select.py      work mode select entity
 
 .forgejo/workflows/ci.yml  ← CI pipeline (Forgejo Actions)
 docs/decisions/             ← Architecture Decision Records
@@ -91,7 +91,7 @@ class IStoreSensor(CoordinatorEntity, SensorEntity):
 
 ## Testing Strategy
 
-**Unit tests:** 84 tests with plain pytest + asyncio. HA imports mocked via `sys.modules` in `tests/conftest.py`. No HA runtime required. Run: `pytest tests/ -v`
+**Unit tests:** Plain pytest + asyncio with HA imports mocked via `sys.modules` in `tests/conftest.py`. No HA runtime required. Run: `pytest tests/ -v`
 
 **Coverage targets:**
 - Pure functions (RSA encryption, mode mappings, sensor calculations): 100%
